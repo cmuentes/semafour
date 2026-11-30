@@ -1,0 +1,1 @@
+Always include a Mermaid sequenceDiagram illustrating the planned functionality/execution flow in your plan. In sequence diagrams, never place a semicolon (;) inside note or message text; use a comma or dash instead.

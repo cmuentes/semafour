@@ -18,6 +18,7 @@ import PROMPT_DEBUG from "../../agent/prompt/debug.txt"
 import PROMPT_ORCHESTRATOR from "../../agent/prompt/orchestrator.txt"
 import PROMPT_ASK from "../../agent/prompt/ask.txt"
 import PROMPT_EXPLORE from "../../agent/prompt/explore.txt"
+import PROMPT_PLAN from "../../agent/prompt/plan.txt"
 
 const mermaidClients = new Set(["vscode", "jetbrains"])
 
@@ -501,6 +502,7 @@ export function patchAgents(
       model?: { modelID: string; providerID: string }
       variant?: string
       prompt?: string
+      extraPrompt?: string
       options: Record<string, unknown>
       steps?: number
     }
@@ -533,6 +535,12 @@ export function patchAgents(
     agents.plan = {
       ...agents.plan,
       description: "Plan mode. Can only edit plan files; all other filesystem mutations are denied.",
+      extraPrompt: mermaidClients.has(Flag.KILO_CLIENT)
+        ? PROMPT_PLAN
+        : PROMPT_PLAN.replace(
+            "Always include a Mermaid sequenceDiagram illustrating the planned functionality/execution flow in your plan. In sequence diagrams, never place a semicolon (;) inside note or message text; use a comma or dash instead.",
+            "Always include a plain-text or ASCII diagram illustrating the planned functionality/execution flow in your plan. The CLI cannot render Mermaid diagrams.",
+          ),
       permission: Permission.merge(
         defaults,
         guard,

@@ -78,6 +78,9 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
       ...(input.agent.prompt ? [input.agent.prompt] : SystemPrompt.provider(input.model)),
       ...input.system,
       ...(input.user.system ? [input.user.system] : []),
+      // kilocode_change start - append additive agent instructions (e.g. plan diagram guidance)
+      ...(input.agent.extraPrompt ? [input.agent.extraPrompt] : []),
+      // kilocode_change end
     ]
       .filter((x) => x)
       .join("\n"),

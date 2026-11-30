@@ -9,6 +9,7 @@ import { ModelV2 } from "@opencode-ai/core/model"
 import { ProviderTest } from "../fake/provider"
 import { patchAgents } from "../../src/kilocode/agent"
 import PROMPT_ASK from "../../src/agent/prompt/ask.txt"
+import PROMPT_PLAN from "../../src/agent/prompt/plan.txt"
 
 import PROMPT_ANTHROPIC from "../../src/session/prompt/anthropic.txt"
 import PROMPT_DEFAULT from "../../src/session/prompt/default.txt"
@@ -165,6 +166,44 @@ describe("Ask diagram guidance", () => {
       if (previous === undefined) delete process.env.KILO_CLIENT
       if (previous !== undefined) process.env.KILO_CLIENT = previous
     }
+  })
+})
+
+describe("Plan diagram guidance", () => {
+  function planPrompt(client: string | undefined) {
+    const previous = process.env.KILO_CLIENT
+    if (client === undefined) delete process.env.KILO_CLIENT
+    if (client !== undefined) process.env.KILO_CLIENT = client
+    try {
+      const agents: Parameters<typeof patchAgents>[0] = {
+        plan: {
+          name: "plan",
+          mode: "primary",
+          permission: [],
+          options: {},
+        },
+      }
+      patchAgents(agents, [], [], { mcpRules: {}, defaultsPatch: [], board: false }, "/repo", [])
+      return agents.plan.extraPrompt
+    } finally {
+      if (previous === undefined) delete process.env.KILO_CLIENT
+      if (previous !== undefined) process.env.KILO_CLIENT = previous
+    }
+  }
+
+  test("includes Mermaid instruction for vscode/jetbrains", () => {
+    for (const client of ["vscode", "jetbrains"]) {
+      const prompt = planPrompt(client)
+      expect(prompt).toBe(PROMPT_PLAN)
+      expect(prompt).toContain("Always include a Mermaid sequenceDiagram")
+    }
+  })
+
+  test("includes plain-text instruction for CLI", () => {
+    const prompt = planPrompt("cli")
+    expect(prompt).toContain("Always include a plain-text or ASCII diagram")
+    expect(prompt).toContain("The CLI cannot render Mermaid diagrams.")
+    expect(prompt).not.toContain("Mermaid sequenceDiagram")
   })
 })
 
