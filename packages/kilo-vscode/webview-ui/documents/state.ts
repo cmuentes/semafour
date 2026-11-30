@@ -45,6 +45,10 @@ export function isMarkdownPath(file: string): boolean {
   return /\.(md|mdx|markdown)$/i.test(file)
 }
 
+export function isPlanPath(file: string): boolean {
+  return isMarkdownPath(file) && file.includes(".kilo/plans/")
+}
+
 export function createDocuments(
   vscode: ReturnType<typeof useVSCode>,
   context: Accessor<string | null>,

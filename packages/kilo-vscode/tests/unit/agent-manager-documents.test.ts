@@ -7,6 +7,7 @@ import {
   documentPath,
   handleDocumentOpen,
   isMarkdownPath,
+  isPlanPath,
 } from "../../webview-ui/documents/state"
 import type { AgentManagerDocumentMessage } from "../../webview-ui/src/types/messages"
 
@@ -117,6 +118,14 @@ describe("Agent Manager document state", () => {
       () => false,
     )
     expect(missing.defaultPrevented).toBe(false)
+  })
+
+  it("flags plan Markdown for the typeset document styles", () => {
+    expect(isPlanPath(".kilo/plans/1796009355581-plan-upgrade-plan.md")).toBe(true)
+    expect(isPlanPath("/repo/.kilo/plans/plan.md")).toBe(true)
+    expect(isPlanPath(".kilo\\plans\\plan.md")).toBe(false)
+    expect(isPlanPath("docs/guide.md")).toBe(false)
+    expect(isPlanPath(".kilo/plans/notes.txt")).toBe(false)
   })
 
   it("posts copyFilePath and openFile requests scoped to the active session", () => {

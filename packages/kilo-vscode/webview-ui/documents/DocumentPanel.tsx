@@ -1,7 +1,8 @@
 import { Dynamic } from "solid-js/web"
 import { Component, Show, Accessor, createMemo, createSignal, createEffect, onCleanup, on } from "solid-js"
 import { MarkdownPane } from "../diff-viewer/MarkdownDiffView"
-import { documentPath, isMarkdownPath, type DocumentData, type DocumentTab } from "./state"
+import { documentPath, isMarkdownPath, isPlanPath, type DocumentData, type DocumentTab } from "./state"
+import "../src/styles/plan-document.css"
 import { InspectorTabStrip } from "../agent-manager/InspectorTabStrip"
 import { SortableClosableTab } from "../agent-manager/ClosableTab"
 import { useCodeComponent } from "@kilocode/kilo-ui/context/code"
@@ -127,6 +128,7 @@ export const DocumentPanel: Component<DocumentPanelProps> = (props) => {
   const isImage = () => data()?.kind === "image"
   const canCopy = () => !isImage() && !data()?.loading && !data()?.error
   const file = () => selected()?.file ?? ""
+  const isPlan = () => isPlanPath(file())
   const content = () => data()?.content ?? ""
   const diff = () => virtualDiff(file(), content())
 
@@ -395,7 +397,7 @@ export const DocumentPanel: Component<DocumentPanelProps> = (props) => {
           </div>
         </Show>
         <Show when={!data()?.loading && !data()?.error && !isImage()}>
-          <div class="am-document-content" ref={contentRef}>
+          <div class="am-document-content" classList={{ "am-document-plan": isPlan() }} ref={contentRef}>
             <Show
               when={!source() && isMarkdownPath(file())}
               fallback={

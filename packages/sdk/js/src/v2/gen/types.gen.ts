@@ -3145,6 +3145,7 @@ export type Agent = {
   }
   variant?: string
   prompt?: string
+  extraPrompt?: string
   options: {
     [key: string]: unknown
   }

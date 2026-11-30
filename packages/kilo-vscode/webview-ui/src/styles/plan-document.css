@@ -1,0 +1,136 @@
+/* ============================================
+   Plan document typography
+   ============================================
+   Plan files (.kilo/plans/*.md) are rendered as a
+   typeset technical spec: a scaled heading
+   hierarchy, a generous reading rhythm, and boxed
+   callouts and tables. Scoped to the
+   .am-document-plan container in the document
+   panel; other Markdown surfaces are unaffected. */
+
+.am-document-plan {
+  [data-component="markdown"] {
+    h1 {
+      margin-block: 1.5rem 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-weak-base);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin-block: 1.25rem 0.75rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-weaker-base);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    h3 {
+      margin-block: 1rem 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    h4 {
+      margin-block: 1rem 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    h5 {
+      margin-block: 1rem 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    h6 {
+      margin-block: 1rem 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+
+    ul,
+    ol {
+      margin-block: 1rem;
+      padding-inline-start: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    li > ul,
+    li > ol {
+      margin-block: 0.25rem;
+      padding-inline-start: 1rem;
+    }
+
+    blockquote {
+      margin-block: 1.5rem;
+      padding: 0.75rem 1rem;
+      border-inline-start: 4px solid var(--border-strong-base);
+      border-radius: var(--radius-sm);
+      background: var(--background-stronger);
+      color: var(--text-weak);
+    }
+
+    table {
+      margin-block: 1.5rem;
+      border: 1px solid var(--border-weak-base);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+
+    th,
+    td {
+      padding: 0.75rem 1rem;
+    }
+
+    th {
+      border-bottom: 1px solid var(--border-weak-base);
+      background: var(--background-stronger);
+      font-weight: 600;
+    }
+
+    tr:last-child > td {
+      border-bottom: 0;
+    }
+
+    :not(pre) > code {
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      background: var(--background-stronger);
+      font-size: 0.9em;
+    }
+
+    pre {
+      margin-block: 1.5rem;
+      border-radius: var(--radius-md);
+    }
+
+    hr {
+      margin-block: 2.5rem;
+      border: 0;
+      border-top: 1px solid var(--border-weak-base);
+    }
+  }
+
+  .am-markdown-line-number {
+    opacity: 0.3;
+    transition: opacity 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+}
