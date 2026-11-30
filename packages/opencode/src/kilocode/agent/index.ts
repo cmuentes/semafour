@@ -647,7 +647,7 @@ export function patchAgents(
     prompt: mermaidClients.has(Flag.KILO_CLIENT)
       ? PROMPT_ASK
       : PROMPT_ASK.replace(
-          "- Use Mermaid diagrams when they help clarify your response",
+          "- Use Mermaid diagrams when they help clarify your response. Write valid, renderable syntax: in sequence diagrams, avoid a semicolon (;) inside note or message text because it terminates the statement. Use a comma or dash instead.",
           "- Use plain-text or ASCII diagrams when they help clarify your response. The CLI cannot render Mermaid diagrams. Only provide Mermaid source when the user explicitly requests it",
         ),
     options: {},
